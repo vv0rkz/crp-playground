@@ -158,24 +158,40 @@ body {
 }
 
 /* ────────────────────────────────────────────────────────────────
-   Здесь живёт проблема этой версии.
-   Индикатор стоит в общем потоке, его заливка анимируется через
-   `width`, а свечение — через `box-shadow`. Оба свойства требуют
-   работы на main thread на каждом кадре.
+   Индикатор анимируется только composite-свойствами: заливка —
+   `transform: scaleX()`, свечение — `opacity` у заранее отрисованной
+   тени. Ни Layout, ни Paint на кадрах анимации не выполняются.
    ──────────────────────────────────────────────────────────────── */
-.meter {
-  height: 24px;
+.meter-wrap {
+  position: relative;
   margin: 1.5rem 0;
+}
+
+.meter-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 60px rgba(34, 197, 94, 0.65);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.meter {
+  position: relative;
+  height: 24px;
+  overflow: hidden;
   border: 1px solid #334155;
   border-radius: 999px;
   background: #1e293b;
 }
 
 .meter-fill {
-  width: 0;
+  width: 100%;
   height: 100%;
-  border-radius: 999px;
   background: linear-gradient(90deg, #22c55e, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
 }
 /* ──────────────────────────────────────────────────────────────── */
 
@@ -199,7 +215,9 @@ body {
 }
 
 .box-a.raised {
-  /* Блок статический — попытка поднять его одним лишь z-index. */
+  /* z-index работает только у элемента, который сам попадает
+     в stacking context: позиционированного, либо flex/grid-элемента. */
+  position: relative;
   z-index: 10;
 }
 
@@ -230,6 +248,9 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 12px;
+  /* Изменения внутри сетки не выходят за её границы: браузеру больше
+     не нужно проверять, не повлияли ли они на раскладку снаружи. */
+  contain: layout paint;
 }
 
 .card {
@@ -254,6 +275,11 @@ body {
   color: #cbd5e1;
   font-size: 0.9375rem;
   line-height: 1.5;
+  /* Строки за пределами экрана не раскладываются и не растеризуются;
+     `contain-intrinsic-size` подставляет вместо них оценку высоты,
+     чтобы не прыгал скроллбар. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44px;
 }
 
 .row:nth-child(odd) {

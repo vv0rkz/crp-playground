@@ -14,7 +14,7 @@ const list = document.getElementById('list')
 const grid = document.getElementById('grid')
 const fitBtn = document.getElementById('fit')
 const timingEl = document.getElementById('timing')
-const meter = document.getElementById('meter')
+const glow = document.getElementById('glow')
 const fill = document.getElementById('fill')
 const raiseBtn = document.getElementById('raise')
 const raiseStateEl = document.getElementById('raise-state')
@@ -77,15 +77,14 @@ raiseBtn.addEventListener('click', () => {
 })
 
 // ────────────────────────────────────────────────────────────────
-// Индикатор обновляется каждый кадр. `width` — layout-свойство,
-// `box-shadow` — paint-свойство: конвейер проходится целиком 60 раз
-// в секунду, хотя на экране двигается одна полоска.
+// Индикатор обновляется каждый кадр, но обе величины — composite-
+// свойства: геометрия не меняется, растр не пересчитывается.
 // ────────────────────────────────────────────────────────────────
 function updateMeter(now) {
   const phase = Math.abs(Math.sin(now / 1200))
 
-  fill.style.width = (10 + 90 * phase).toFixed(2) + '%'
-  meter.style.boxShadow = `0 0 ${(20 + 50 * phase).toFixed(1)}px rgba(34, 197, 94, 0.65)`
+  fill.style.transform = `scaleX(${(0.1 + 0.9 * phase).toFixed(4)})`
+  glow.style.opacity = phase.toFixed(3)
 }
 // ────────────────────────────────────────────────────────────────
 
