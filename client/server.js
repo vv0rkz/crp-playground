@@ -3,7 +3,8 @@ const path = require('path')
 const app = express()
 
 const CSS_DELAY_MS = 3000
-const JS_DELAY_MS = 2000
+const APP_DELAY_MS = 200
+const UTILS_DELAY_MS = 2000
 
 app.get('/styles.css', (req, res) => {
   // Симулируем тяжёлый/медленный стиль (шрифты, много правил, CDN и т.д.)
@@ -15,11 +16,19 @@ app.get('/styles.css', (req, res) => {
 })
 
 app.get('/app.js', (req, res) => {
-  // Симулируем тяжёлый сторонний скрипт (аналитика, виджет и т.д.)
   setTimeout(() => {
     res.set('Cache-Control', 'no-store')
     res.sendFile(path.join(__dirname, 'app.js'))
-  }, JS_DELAY_MS)
+  }, APP_DELAY_MS)
+})
+
+app.get('/utils.js', (req, res) => {
+  // Симулируем тяжёлую библиотеку (много кода, CDN и т.д.) —
+  // грузится заметно дольше, чем app.js, который от неё зависит.
+  setTimeout(() => {
+    res.set('Cache-Control', 'no-store')
+    res.sendFile(path.join(__dirname, 'utils.js'))
+  }, UTILS_DELAY_MS)
 })
 
 app.use(express.static(__dirname))
