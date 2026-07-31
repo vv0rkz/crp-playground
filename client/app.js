@@ -37,7 +37,9 @@ for (let i = 0; i < CARDS; i++) {
 grid.append(cardsFragment)
 
 // ────────────────────────────────────────────────────────────────
-// Здесь живёт проблема этой версии.
+// Паттерн read → write: сначала все чтения, потом все записи.
+// Между ними нет ни одной записи, поэтому очередь стилей разгребается
+// один раз, а не на каждой итерации.
 // ────────────────────────────────────────────────────────────────
 function fitCards() {
   const started = performance.now()
@@ -46,11 +48,12 @@ function fitCards() {
   // Сброс: снимаем ширину, проставленную прошлым нажатием.
   for (const card of cards) card.style.width = ''
 
-  for (const card of cards) {
-    // Читаем геометрию контейнера прямо в цикле — уже после того, как
-    // предыдущая итерация изменила стиль соседней карточки.
-    card.style.width = grid.offsetWidth / COLUMNS - GAP + 'px'
-  }
+  // ЧТЕНИЕ — ровно одно на весь вызов. Ответ не менялся бы и в цикле:
+  // ширина сетки не зависит от ширины отдельной карточки.
+  const width = grid.offsetWidth / COLUMNS - GAP + 'px'
+
+  // ЗАПИСЬ — сплошным блоком, без единого чтения посередине.
+  for (const card of cards) card.style.width = width
 
   report(cards.length, performance.now() - started)
 }
