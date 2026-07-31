@@ -2,9 +2,14 @@
   "name": "critical-render-path-playground",
   "version": "1.0.0",
   "scripts": {
-    "start": "node client/server.js"
+    "start": "concurrently \"npm:client\" \"npm:cdn\"",
+    "client": "node client/server.js",
+    "cdn": "node cdn/server.js"
   },
   "dependencies": {
     "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
 }

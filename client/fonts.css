@@ -1,0 +1,9 @@
+@font-face {
+  font-family: 'CdnFont';
+  src: url('http://localhost:5001/cdn-font.ttf') format('truetype');
+  font-display: swap;
+}
+
+.hero h1 {
+  font-family: 'CdnFont', system-ui, sans-serif;
+}
