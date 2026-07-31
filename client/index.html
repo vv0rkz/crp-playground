@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CRP Playground — v0.2</title>
+    <title>CRP Playground — v0.3</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -37,10 +37,37 @@
     </aside>
 
     <main class="content" id="content">
-      <h1>Подгонка карточек под контейнер</h1>
+      <h1>Живой индикатор, слои и z-index</h1>
+
+      <p class="lead">
+        Индикатор ниже перерисовывается каждый кадр — даже когда ты ничего не
+        делаешь и страница выглядит статичной.
+      </p>
+
+      <div class="meter" id="meter">
+        <div class="meter-fill" id="fill"></div>
+      </div>
+
+      <h2>z-index</h2>
+      <p class="lead">
+        Синий блок — обычный блок в потоке. Оранжевый — позиционированный,
+        поэтому рисуется поверх. Кнопка пытается поднять синий над оранжевым.
+      </p>
+
+      <div class="toolbar">
+        <button id="raise" class="btn">Поднять синий блок наверх</button>
+        <span class="timing" id="raise-state">z-index: auto</span>
+      </div>
+
+      <div class="stack">
+        <div class="box box-a" id="box-a">A — статический блок</div>
+        <div class="box box-b">B — position: absolute</div>
+      </div>
+
+      <h2>Карточки из v0.2</h2>
       <p class="lead">
         Кнопка ниже проставляет всем карточкам ширину в пикселях, вычисленную от
-        текущей ширины сетки. Нажми — и посмотри, сколько это заняло.
+        текущей ширины сетки — упражнение предыдущей версии, уже починенное.
       </p>
 
       <div class="toolbar">
@@ -52,8 +79,8 @@
 
       <h2>Фоновый список</h2>
       <p class="lead">
-        Он же обеспечивал заметную стоимость reflow в v0.1 — панель по-прежнему
-        открывается кнопкой «Меню».
+        1500 строк ниже никуда не делись: они по-прежнему участвуют в раскладке
+        и растеризации всей страницы, хотя видно от силы два десятка.
       </p>
       <ul class="list" id="list"></ul>
     </main>

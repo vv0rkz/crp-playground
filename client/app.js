@@ -14,6 +14,11 @@ const list = document.getElementById('list')
 const grid = document.getElementById('grid')
 const fitBtn = document.getElementById('fit')
 const timingEl = document.getElementById('timing')
+const meter = document.getElementById('meter')
+const fill = document.getElementById('fill')
+const raiseBtn = document.getElementById('raise')
+const raiseStateEl = document.getElementById('raise-state')
+const boxA = document.getElementById('box-a')
 
 // Длинный список: чем больше узлов с переносимым текстом, тем дороже reflow.
 const fragment = document.createDocumentFragment()
@@ -66,6 +71,24 @@ function report(count, ms) {
 
 fitBtn.addEventListener('click', fitCards)
 
+raiseBtn.addEventListener('click', () => {
+  const raised = boxA.classList.toggle('raised')
+  raiseStateEl.textContent = raised ? 'z-index: 10' : 'z-index: auto'
+})
+
+// ────────────────────────────────────────────────────────────────
+// Индикатор обновляется каждый кадр. `width` — layout-свойство,
+// `box-shadow` — paint-свойство: конвейер проходится целиком 60 раз
+// в секунду, хотя на экране двигается одна полоска.
+// ────────────────────────────────────────────────────────────────
+function updateMeter(now) {
+  const phase = Math.abs(Math.sin(now / 1200))
+
+  fill.style.width = (10 + 90 * phase).toFixed(2) + '%'
+  meter.style.boxShadow = `0 0 ${(20 + 50 * phase).toFixed(1)}px rgba(34, 197, 94, 0.65)`
+}
+// ────────────────────────────────────────────────────────────────
+
 let isOpen = false
 let last = performance.now()
 let lastPrint = last
@@ -99,6 +122,8 @@ blockBtn.addEventListener('click', () => {
 function tick(now) {
   const delta = now - last
   last = now
+
+  updateMeter(now)
 
   if (delta > 20) dropped++
 

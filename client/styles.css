@@ -157,6 +157,58 @@ body {
   color: #94a3b8;
 }
 
+/* ────────────────────────────────────────────────────────────────
+   Здесь живёт проблема этой версии.
+   Индикатор стоит в общем потоке, его заливка анимируется через
+   `width`, а свечение — через `box-shadow`. Оба свойства требуют
+   работы на main thread на каждом кадре.
+   ──────────────────────────────────────────────────────────────── */
+.meter {
+  height: 24px;
+  margin: 1.5rem 0;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  background: #1e293b;
+}
+
+.meter-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+}
+/* ──────────────────────────────────────────────────────────────── */
+
+.stack {
+  position: relative;
+  margin: 1.5rem 0;
+  height: 190px;
+}
+
+.box {
+  width: 260px;
+  height: 130px;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.box-a {
+  background: #38bdf8;
+}
+
+.box-a.raised {
+  /* Блок статический — попытка поднять его одним лишь z-index. */
+  z-index: 10;
+}
+
+.box-b {
+  position: absolute;
+  margin: -90px 0 0 130px;
+  background: #f59e0b;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
