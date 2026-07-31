@@ -157,6 +157,39 @@ body {
   color: #94a3b8;
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.timing {
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.timing.is-slow {
+  color: #fca5a5;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  padding: 0.75rem;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 .list {
   margin: 1.5rem 0 0;
   padding: 0;

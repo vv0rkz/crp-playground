@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CRP Playground — v0.1</title>
+    <title>CRP Playground — v0.2</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -37,11 +37,23 @@
     </aside>
 
     <main class="content" id="content">
-      <h1>Анимация боковой панели</h1>
+      <h1>Подгонка карточек под контейнер</h1>
       <p class="lead">
-        Ниже — длинный список: в сломанной версии он пересчитывался целиком на
-        каждом кадре анимации. Открой и закрой панель кнопкой «Меню» — теперь
-        его геометрию не трогают вообще.
+        Кнопка ниже проставляет всем карточкам ширину в пикселях, вычисленную от
+        текущей ширины сетки. Нажми — и посмотри, сколько это заняло.
+      </p>
+
+      <div class="toolbar">
+        <button id="fit" class="btn">Подогнать карточки под контейнер</button>
+        <span id="timing" class="timing">—</span>
+      </div>
+
+      <div class="card-grid" id="grid"></div>
+
+      <h2>Фоновый список</h2>
+      <p class="lead">
+        Он же обеспечивал заметную стоимость reflow в v0.1 — панель по-прежнему
+        открывается кнопкой «Меню».
       </p>
       <ul class="list" id="list"></ul>
     </main>

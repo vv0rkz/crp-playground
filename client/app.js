@@ -1,4 +1,7 @@
-const ROWS = 3000
+const ROWS = 1500
+const CARDS = 400
+const COLUMNS = 4
+const GAP = 12
 
 const toggle = document.getElementById('toggle')
 const blockBtn = document.getElementById('block')
@@ -8,6 +11,9 @@ const overlay = document.getElementById('overlay')
 const fpsEl = document.getElementById('fps')
 const droppedEl = document.getElementById('dropped')
 const list = document.getElementById('list')
+const grid = document.getElementById('grid')
+const fitBtn = document.getElementById('fit')
+const timingEl = document.getElementById('timing')
 
 // Длинный список: чем больше узлов с переносимым текстом, тем дороже reflow.
 const fragment = document.createDocumentFragment()
@@ -20,6 +26,42 @@ for (let i = 0; i < ROWS; i++) {
   fragment.append(row)
 }
 list.append(fragment)
+
+const cardsFragment = document.createDocumentFragment()
+for (let i = 0; i < CARDS; i++) {
+  const card = document.createElement('div')
+  card.className = 'card'
+  card.textContent = `Карточка ${i + 1}. ` + 'Немного текста. '.repeat(2 + (i % 6))
+  cardsFragment.append(card)
+}
+grid.append(cardsFragment)
+
+// ────────────────────────────────────────────────────────────────
+// Здесь живёт проблема этой версии.
+// ────────────────────────────────────────────────────────────────
+function fitCards() {
+  const started = performance.now()
+  const cards = document.querySelectorAll('.card')
+
+  // Сброс: снимаем ширину, проставленную прошлым нажатием.
+  for (const card of cards) card.style.width = ''
+
+  for (const card of cards) {
+    // Читаем геометрию контейнера прямо в цикле — уже после того, как
+    // предыдущая итерация изменила стиль соседней карточки.
+    card.style.width = grid.offsetWidth / COLUMNS - GAP + 'px'
+  }
+
+  report(cards.length, performance.now() - started)
+}
+// ────────────────────────────────────────────────────────────────
+
+function report(count, ms) {
+  timingEl.textContent = `${count} карточек за ${ms.toFixed(1)} мс`
+  timingEl.classList.toggle('is-slow', ms > 50)
+}
+
+fitBtn.addEventListener('click', fitCards)
 
 let isOpen = false
 let last = performance.now()
