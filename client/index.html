@@ -3,24 +3,71 @@
   <head>
     <meta charset="utf-8" />
     <title>CRP Playground</title>
-    <script src="/utils.js"></script>
-    <script src="/app.js"></script>
-    <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/fonts.css" />
+    <script src="/utils.js" defer></script>
+    <script src="/app.js" defer></script>
+
+    <!-- Critical CSS: копия above-the-fold правил из styles.css,
+         инлайн, чтобы первый paint был сразу правильно оформлен. -->
     <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+      }
+
+      .hero {
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        color: #94a3b8;
+      }
+
+      .badge {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.5rem 1.5rem;
+        background: #22c55e;
+        color: #052e16;
+        border-radius: 999px;
+        font-weight: bold;
+      }
+
       .hero-image {
         width: 600px;
         height: 300px;
         max-width: 100%;
+        margin: 2rem auto 0;
         background-image: url('/hero.svg');
         background-size: cover;
       }
     </style>
+
+    <!-- Полная (та же самая) таблица стилей — не блокирует paint,
+         подключается уже после того, как критические правила применены. -->
+    <link
+      rel="preload"
+      href="/styles.css"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript><link rel="stylesheet" href="/styles.css" /></noscript>
+
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="preload" href="/hero.svg" as="image" fetchpriority="high" />
   </head>
   <body>
     <div class="hero">
       <h1>Critical Rendering Path</h1>
-      <p>Собрали сразу несколько антипаттернов из прошлых версий.</p>
+      <p>Всё оформлено с первого кадра — ни пустого экрана, ни прыжков.</p>
       <span class="badge">Страница загружена</span>
       <div class="hero-image"></div>
     </div>
