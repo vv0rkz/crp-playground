@@ -5,6 +5,7 @@ const app = express()
 const CSS_DELAY_MS = 3000
 const APP_DELAY_MS = 200
 const UTILS_DELAY_MS = 2000
+const FONT_DELAY_MS = 2500
 
 app.get('/styles.css', (req, res) => {
   // Симулируем тяжёлый/медленный стиль (шрифты, много правил, CDN и т.д.)
@@ -29,6 +30,14 @@ app.get('/utils.js', (req, res) => {
     res.set('Cache-Control', 'no-store')
     res.sendFile(path.join(__dirname, 'utils.js'))
   }, UTILS_DELAY_MS)
+})
+
+app.get('/custom-font.ttf', (req, res) => {
+  // Симулируем медленный веб-шрифт (CDN, большой файл и т.д.)
+  setTimeout(() => {
+    res.set('Cache-Control', 'no-store')
+    res.sendFile(path.join(__dirname, 'custom-font.ttf'))
+  }, FONT_DELAY_MS)
 })
 
 app.use(express.static(__dirname))
