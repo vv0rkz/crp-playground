@@ -32,7 +32,9 @@ function setOpen(next) {
   content.classList.toggle('is-shifted', isOpen)
   overlay.classList.toggle('is-open', isOpen)
   toggle.setAttribute('aria-expanded', String(isOpen))
-  sidebar.setAttribute('aria-hidden', String(!isOpen))
+  // Закрытая панель остаётся в DOM и остаётся отрисованной — убираем её
+  // из таб-порядка и из дерева доступности через inert.
+  sidebar.inert = !isOpen
   dropped = 0
 }
 

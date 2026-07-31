@@ -4,6 +4,13 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Сдвинутый вправо контент не должен рождать горизонтальный скролл.
+     Именно `clip`, а не `hidden`: `hidden` создал бы скролл-контейнер
+     и сломал `position: sticky` у шапки. */
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -59,9 +66,9 @@ body {
 }
 
 /* ────────────────────────────────────────────────────────────────
-   Здесь живёт проблема этой версии.
-   Панель «раздвигает» контент: ширина панели и отступ контента
-   анимируются напрямую.
+   Анимируем только composite-свойства: `transform` и `opacity`.
+   Геометрия панели и контента не меняется ни на одном кадре —
+   меняется лишь то, как готовые растры накладываются на экран.
    ──────────────────────────────────────────────────────────────── */
 .sidebar {
   position: fixed;
@@ -69,41 +76,52 @@ body {
   bottom: 0;
   left: 0;
   z-index: 30;
-  width: 0;
-  overflow: hidden;
-  padding: 0;
+  width: 320px;
+  overflow-y: auto;
+  padding: 1.5rem;
   background: #1e293b;
   border-right: 1px solid #334155;
-  transition: width 0.4s ease, padding 0.4s ease;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 
 .sidebar.is-open {
-  width: 320px;
-  padding: 1.5rem;
+  transform: translateX(0);
 }
 
 .content {
-  margin-left: 0;
   padding: 1.5rem;
-  transition: margin-left 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .content.is-shifted {
-  margin-left: 320px;
+  transform: translateX(320px);
 }
-/* ──────────────────────────────────────────────────────────────── */
 
 .overlay {
   position: fixed;
   inset: 0;
   z-index: 20;
-  display: none;
   background: rgba(2, 6, 23, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
 }
 
 .overlay.is-open {
-  display: block;
+  opacity: 1;
+  pointer-events: auto;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .content,
+  .overlay {
+    transition-duration: 0.01ms;
+  }
+}
+/* ──────────────────────────────────────────────────────────────── */
 
 .sidebar h2 {
   margin-top: 0;
