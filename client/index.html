@@ -3,21 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <title>CRP Playground</title>
-    <script src="/utils.js" defer></script>
-    <script src="/app.js" defer></script>
-    <link
-      rel="preload"
-      href="/styles.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript><link rel="stylesheet" href="/styles.css" /></noscript>
+    <script src="/utils.js"></script>
+    <script src="/app.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <style>
+      .hero-image {
+        width: 600px;
+        height: 300px;
+        max-width: 100%;
+        background-image: url('/hero.svg');
+        background-size: cover;
+      }
+    </style>
   </head>
   <body>
     <div class="hero">
       <h1>Critical Rendering Path</h1>
-      <p>Этот текст теперь виден сразу — оформление подъедет отдельно.</p>
+      <p>Собрали сразу несколько антипаттернов из прошлых версий.</p>
       <span class="badge">Страница загружена</span>
+      <div class="hero-image"></div>
     </div>
   </body>
 </html>
