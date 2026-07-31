@@ -1,0 +1,158 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #475569;
+  border-radius: 0.5rem;
+  background: #334155;
+  color: #f8fafc;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #475569;
+}
+
+.btn-warn {
+  border-color: #b45309;
+  background: #7c2d12;
+}
+
+.btn-warn:hover {
+  background: #9a3412;
+}
+
+.stats {
+  margin: 0 0 0 auto;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats strong {
+  color: #f8fafc;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Здесь живёт проблема этой версии.
+   Панель «раздвигает» контент: ширина панели и отступ контента
+   анимируются напрямую.
+   ──────────────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  width: 0;
+  overflow: hidden;
+  padding: 0;
+  background: #1e293b;
+  border-right: 1px solid #334155;
+  transition: width 0.4s ease, padding 0.4s ease;
+}
+
+.sidebar.is-open {
+  width: 320px;
+  padding: 1.5rem;
+}
+
+.content {
+  margin-left: 0;
+  padding: 1.5rem;
+  transition: margin-left 0.4s ease;
+}
+
+.content.is-shifted {
+  margin-left: 320px;
+}
+/* ──────────────────────────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  background: rgba(2, 6, 23, 0.6);
+}
+
+.overlay.is-open {
+  display: block;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar a {
+  color: #38bdf8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sidebar-note {
+  margin-top: 1.5rem;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.content h1 {
+  margin-top: 0;
+}
+
+.lead {
+  max-width: 60ch;
+  color: #94a3b8;
+}
+
+.list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #1e293b;
+  color: #cbd5e1;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.row:nth-child(odd) {
+  background: #111c33;
+}

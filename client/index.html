@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRP Playground — v0.1</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button id="toggle" class="btn" aria-expanded="false" aria-controls="sidebar">
+        ☰ Меню
+      </button>
+      <button id="block" class="btn btn-warn">Занять main thread на 600 мс</button>
+      <p class="stats">
+        FPS: <strong id="fps">—</strong> · просадок за последнюю анимацию:
+        <strong id="dropped">0</strong>
+      </p>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+      <h2>Навигация</h2>
+      <nav>
+        <a href="#">Обзор конвейера</a>
+        <a href="#">Recalculate Style</a>
+        <a href="#">Layout (reflow)</a>
+        <a href="#">Paint (repaint)</a>
+        <a href="#">Composite Layers</a>
+      </nav>
+      <p class="sidebar-note">
+        Текст внутри панели специально длинный и переносится по словам — так
+        видно, что именно приходится пересчитывать браузеру, когда меняется
+        ширина контейнера.
+      </p>
+    </aside>
+
+    <main class="content" id="content">
+      <h1>Анимация боковой панели</h1>
+      <p class="lead">
+        Ниже — длинный список, чтобы стоимость пересчёта геометрии была заметна
+        невооружённым глазом. Открой и закрой панель кнопкой «Меню».
+      </p>
+      <ul class="list" id="list"></ul>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
