@@ -5,6 +5,7 @@ const app = express()
 const CSS_DELAY_MS = 3000
 const APP_DELAY_MS = 200
 const UTILS_DELAY_MS = 2000
+const THEME_DELAY_MS = 1500
 
 app.get('/styles.css', (req, res) => {
   // Симулируем тяжёлый/медленный стиль (шрифты, много правил, CDN и т.д.)
@@ -13,6 +14,15 @@ app.get('/styles.css', (req, res) => {
     res.set('Cache-Control', 'no-store')
     res.sendFile(path.join(__dirname, 'styles.css'))
   }, CSS_DELAY_MS)
+})
+
+app.get('/theme.css', (req, res) => {
+  // Ещё один (обычный, блокирующий) стиль — специально для демонстрации
+  // того, как CSSOM блокирует JS, а не paint.
+  setTimeout(() => {
+    res.set('Cache-Control', 'no-store')
+    res.sendFile(path.join(__dirname, 'theme.css'))
+  }, THEME_DELAY_MS)
 })
 
 app.get('/app.js', (req, res) => {
